@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: le dice al navegador que esta pagina es HTML5 -->
+<html lang="es">
+<head>
+    <!-- meta charset="UTF-8": permite tildes y enies -->
+    <meta charset="UTF-8">
+    <!-- viewport: en el celular la pagina usa el ancho real de la pantalla -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- title: el texto de la pestana del navegador -->
+    <title>Contacto · elizTienda</title>
+    <!-- Bootstrap: hoja de estilos ya hecha, desde internet (CDN) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Google Fonts: la fuente Poppins. preconnect abre la conexion antes, para que cargue mas rapido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- crossorigin: la fuente viene de otro sitio (gstatic.com); asi lo permite -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Poppins: wght@400;700 = grosor normal y negrilla. display=swap: muestra texto mientras llega -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
+    <!-- Hoja de estilos PROPIA. Va DESPUES de Bootstrap y de la fuente -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="container py-3">
+    <header class="encabezado">
+        <h1>Contacto</h1>
+        <p>Escríbanos sus dudas sobre los equipos.</p>
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="formulario">
+            <h2>Escríbanos</h2>
+            <p>Los campos con <strong>*</strong> son obligatorios.</p>
+
+            <!-- form: el formulario. Cada campo tiene su label, unido con for="" y el mismo id -->
+            <form>
+                <!-- Campo 1: nombre (texto) -->
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" class="form-control" required>
+                </div>
+
+                <!-- Campo 2: correo (email: el navegador revisa que tenga el formato) -->
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico *</label>
+                    <input type="email" id="correo" name="correo" class="form-control" required>
+                </div>
+
+                <!-- Campo 3: telefono (tel) -->
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control">
+                </div>
+
+                <!-- Campo 4: motivo (lista desplegable: select con sus option) -->
+                <div class="mb-3">
+                    <label for="motivo" class="form-label">Motivo de la consulta *</label>
+                    <select id="motivo" name="motivo" class="form-select" required>
+                        <option value="">Elija una opción</option>
+                        <option value="producto">Pregunta sobre un producto</option>
+                        <option value="cotizacion">Quiero una cotización</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <!-- Campo 5: cuantos equipos (numero) -->
+                <div class="mb-3">
+                    <label for="cantidad" class="form-label">¿Cuántos equipos quiere cambiar?</label>
+                    <input type="number" id="cantidad" name="cantidad" class="form-control" min="1" max="50">
+                </div>
+
+                <!-- Campo 6: mensaje (area de texto) -->
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <!-- Boton de Bootstrap: btn-primary tiene los colores de la tienda -->
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+
+            <p class="mt-3">Este formulario es de demostración: no envía datos a ningún servidor.</p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Ingeniería Web I · IU Digital de Antioquia · 2026-2</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+// =============================================================
+// PARCIAL de Sass: solo variables y mixins.
+// El guion bajo (_variables.scss) le dice a Sass que este archivo
+// no se compila solo: se trae desde estilos.scss con @use.
+// =============================================================
+
+// --- VARIABLES DE SASS: empiezan con $ y solo existen mientras se compila ---
+$color-principal: #1B5E20;   // verde oscuro: encabezado y titulos
+$color-acento: #F9A825;      // amarillo: bordes destacados y precios
+$color-fondo: #F4F7F2;       // gris verdoso muy claro: fondo de la pagina
+$color-texto: #1F2933;       // casi negro: el texto
+$color-suave: #DDEBDD;       // verde claro: bordes finos y filas
+$radio: 12px;                // esquinas redondeadas
+$sombra: 0 4px 12px rgba(0, 0, 0, 0.12);   // sombra: 4px abajo, 12px de difuminado, negro al 12 %
+
+// Anchos de pantalla para las media queries
+$tablet: 992px;              // hasta este ancho: tablet
+$celular: 576px;             // hasta este ancho: celular
+
+// --- MIXIN: un grupo de propiedades con nombre, que se usa con @include ---
+// $relleno tiene valor por defecto (16px) si no se le pasa otro
+@mixin caja($relleno: 16px) {
+    padding: $relleno;       // el relleno que se pase (o 16px)
+    border-radius: $radio;   // esquinas redondeadas
+    box-shadow: $sombra;     // sombra
+}

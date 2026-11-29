@@ -1,0 +1,231 @@
+// =============================================================
+// Hoja de estilos PROPIA de elizTienda, escrita en Sass.
+// El navegador NO lee este archivo: lee el css/estilos.css que
+// produce Sass. Se compila con:
+//     npx sass scss/estilos.scss css/estilos.css --no-source-map
+// =============================================================
+
+// @use trae las variables y el mixin del parcial _variables.scss.
+// "as *" permite escribir $color-principal sin prefijo.
+@use "variables" as *;
+
+// Variables CSS generadas desde las de Sass con #{ }:
+// asi existen tambien en el navegador (las usa Bootstrap)
+:root {
+    --color-principal: #{$color-principal};
+    --color-acento: #{$color-acento};
+    --color-fondo: #{$color-fondo};
+    --color-texto: #{$color-texto};
+    --color-suave: #{$color-suave};
+    --radio: #{$radio};
+    --sombra: #{$sombra};
+}
+
+// --- SELECTOR DE ETIQUETA: la pagina entera ---
+body {
+    font-family: "Poppins", Arial, sans-serif;   // fuente de Google Fonts; si no carga, Arial
+    background-color: $color-fondo;              // fondo claro (variable de Sass)
+    color: $color-texto;                         // color de la letra
+}
+
+// --- SELECTORES AGRUPADOS: una sola regla para h1, h2 y h3 ---
+h1, h2, h3 {
+    color: $color-principal;    // verde oscuro
+    font-weight: 700;           // negrilla
+}
+
+// --- CLASE + MIXIN + ANIDAMIENTO ---
+.encabezado {
+    background-color: $color-principal;   // fondo verde oscuro
+    margin-bottom: 24px;                  // espacio debajo
+    @include caja(24px);                  // el mixin: padding 24px, esquinas y sombra
+
+    // ANIDAMIENTO: Sass lo compila como .encabezado h1 (descendiente)
+    h1 {
+        color: white;               // titulo en blanco
+    }
+
+    // Sass lo compila como .encabezado p
+    p {
+        color: #E3F2E3;             // texto en verde muy claro
+    }
+
+    // La media query tambien se anida: se compila como
+    // @media (max-width: 576px) { .encabezado { ... } }
+    @media (max-width: $celular) {
+        padding: 16px;              // en celular, menos relleno
+
+        h1 {
+            font-size: 1.6rem;      // titulo mas pequeno
+        }
+    }
+}
+
+// --- ID: la seccion con id="intro" ---
+#intro {
+    background-color: white;                // fondo blanco
+    padding: 16px 24px;                     // 16px arriba y abajo, 24px a los lados
+    margin-bottom: 24px;                    // espacio debajo
+    border-left: 6px solid $color-acento;   // linea amarilla solo a la izquierda
+    border-radius: $radio;                  // esquinas redondeadas
+}
+
+// --- FLEXBOX en el menu, con anidamiento de > a, &:hover y &:focus ---
+.menu {
+    display: flex;          // los enlaces en fila
+    flex-wrap: wrap;        // si no caben, pasan a otra linea
+    gap: 8px;               // espacio entre enlaces
+
+    @media (max-width: $celular) {
+        flex-direction: column;   // en celular, el menu en columna
+    }
+
+    // Sass lo compila como .menu > a (hijo directo)
+    > a {
+        color: white;                                      // letra blanca
+        text-decoration: none;                             // sin subrayado
+        padding: 6px 16px;                                 // relleno
+        border: 2px solid rgba(255, 255, 255, 0.5);        // borde blanco semitransparente
+        border-radius: 999px;                              // forma de pildora
+        transition: background-color 0.3s, color 0.3s;     // transicion suave: 0,3 s
+
+        // & = el selector de afuera: se compila como .menu > a:hover
+        &:hover {
+            background-color: white;        // fondo blanco...
+            color: $color-principal;        // ...y letra verde
+        }
+
+        // se compila como .menu > a:focus (llegar con la tecla Tab)
+        &:focus {
+            outline: 3px solid $color-acento;   // contorno amarillo
+        }
+    }
+}
+
+// --- ATRIBUTO: los enlaces que abren otra pestana ---
+a[target="_blank"] {
+    color: $color-principal;    // verde oscuro
+    font-weight: 700;           // negrilla
+}
+
+// --- CLASE: el precio de cada producto ---
+.precio {
+    color: $color-principal;    // verde oscuro
+    font-size: 1.3rem;          // 1,3 veces el tamano normal
+    font-weight: 700;           // negrilla
+}
+
+// --- PIE DE PAGINA ---
+.pie {
+    margin-top: 24px;                   // espacio encima
+    padding-top: 12px;                  // relleno arriba
+    border-top: 1px solid $color-suave; // linea fina arriba
+    color: #52606D;                     // letra gris
+    font-size: 0.9rem;                  // un poco mas pequena
+}
+
+// --- FLEXBOX en los filtros, con &:hover y &.activo ---
+.filtros {
+    display: flex;          // botones en fila
+    flex-wrap: wrap;        // si no caben, pasan a otra linea
+    gap: 8px;               // espacio entre botones
+    margin-bottom: 16px;    // espacio debajo
+}
+
+.filtro {
+    border: 2px solid $color-principal;   // borde verde
+    background-color: white;              // fondo blanco
+    color: $color-principal;              // letra verde
+    padding: 6px 16px;                    // relleno
+    border-radius: 999px;                 // forma de pildora
+    transition: background-color 0.3s;    // TRANSICION: cambio de fondo suave
+
+    // &.activo se compila como .filtro.activo (las dos clases a la vez)
+    &:hover,
+    &.activo {
+        background-color: $color-principal;   // fondo verde
+        color: white;                         // letra blanca
+    }
+}
+
+// --- GRID en el catalogo: productos y carrito en dos columnas ---
+.catalogo {
+    display: grid;                  // rejilla
+    grid-template-columns: 3fr 1fr; // productos 3 veces mas anchos que el carrito
+    gap: 16px;                      // espacio entre columnas
+    align-items: start;             // cada columna arriba
+
+    @media (max-width: $tablet) {
+        grid-template-columns: 1fr; // en tablet y celular, el carrito pasa abajo
+    }
+}
+
+// --- GRID en las tarjetas: 3 columnas, 2 en tablet, 1 en celular ---
+.tarjetas {
+    display: grid;                           // rejilla
+    grid-template-columns: repeat(3, 1fr);   // 3 columnas iguales
+    gap: 16px;                               // espacio entre tarjetas
+    margin-bottom: 24px;                     // espacio debajo
+
+    @media (max-width: $tablet) {
+        grid-template-columns: repeat(2, 1fr);   // tablet: 2 columnas
+    }
+
+    @media (max-width: $celular) {
+        grid-template-columns: 1fr;              // celular: 1 columna
+    }
+}
+
+// --- CADA TARJETA: mixin, transicion y pseudoclases anidadas ---
+.tarjeta {
+    background-color: white;            // fondo blanco
+    border: 1px solid $color-suave;     // borde fino verde claro
+    @include caja;                      // el mixin con su valor por defecto (16px)
+    transition: transform 0.3s;         // TRANSICION: movimiento suave
+
+    // .tarjeta:hover: sube 6 pixeles con el mouse encima
+    &:hover {
+        transform: translateY(-6px);
+    }
+
+    // .tarjeta:first-child: la primera tarjeta, con borde amarillo arriba
+    &:first-child {
+        border-top: 6px solid $color-acento;
+    }
+
+    // .tarjeta p:nth-child(2): el segundo p, con altura minima para alinear textos
+    p:nth-child(2) {
+        min-height: 48px;
+    }
+}
+
+// --- CARRITO: mixin y posicion pegajosa; en tablet deja de ser fijo ---
+#carrito {
+    background-color: white;            // fondo blanco
+    border: 2px solid $color-acento;    // borde amarillo
+    @include caja;                      // relleno, esquinas y sombra
+    position: sticky;                   // se queda visible al bajar
+    top: 16px;                          // a 16px del borde de arriba
+
+    @media (max-width: $tablet) {
+        position: static;               // debajo del catalogo, ya no se queda fijo
+    }
+}
+
+// --- BOOTSTRAP PERSONALIZADO, sin tocar su archivo ---
+// Bootstrap lee los colores de sus botones de variables --bs-...
+.btn-primary {
+    --bs-btn-bg: #{$color-principal};               // fondo verde
+    --bs-btn-border-color: #{$color-principal};     // borde verde
+    --bs-btn-hover-bg: #{$color-acento};            // con el mouse encima: amarillo
+    --bs-btn-hover-border-color: #{$color-acento};  // borde amarillo
+    --bs-btn-hover-color: #{$color-texto};          // letra oscura
+}
+
+// El aviso de Bootstrap (alert-warning) con el amarillo de la tienda
+.alert-warning {
+    background-color: #FFF8E1;              // fondo amarillo muy claro
+    border-color: $color-acento;            // borde amarillo
+    border-left: 6px solid $color-acento;   // borde grueso a la izquierda
+    border-radius: $radio;                  // esquinas redondeadas
+}
