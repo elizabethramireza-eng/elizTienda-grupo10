@@ -1,0 +1,288 @@
+/* =============================================================
+   Estilos globales de elizTienda (versión Next.js).
+   Son el mismo look de la EA2: variables en :root, cajas,
+   tarjetas en Grid, filtros en Flexbox y transiciones.
+   ============================================================= */
+
+:root {
+    --color-principal: #1b5e20;
+    --color-acento: #f9a825;
+    --color-fondo: #f4f7f2;
+    --color-texto: #1f2933;
+    --color-suave: #ddebdd;
+    --radio: 12px;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Caja: el modelo de caja con relleno, borde redondeado y sombra */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Encabezado */
+.encabezado {
+    padding: 24px;
+    margin-bottom: 24px;
+    background-color: var(--color-principal);
+    color: #fff;
+    border-radius: var(--radio);
+}
+
+.encabezado h1 {
+    margin: 0 0 8px;
+}
+
+.menu {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.menu > a {
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.menu > a:hover,
+.menu > a:focus {
+    background-color: var(--color-acento);
+    color: var(--color-texto);
+}
+
+/* Secciones y textos */
+.seccion {
+    background: #fff;
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.seccion h2 {
+    color: var(--color-principal);
+}
+
+/* Botones propios (la clase .boton no pertenece a Bootstrap) */
+.boton {
+    display: inline-block;
+    border: none;
+    background-color: var(--color-principal);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--color-acento);
+    color: var(--color-texto);
+}
+
+.boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton.secundario {
+    background-color: #fff;
+    color: var(--color-principal);
+    border: 2px solid var(--color-principal);
+}
+
+/* Filtros con Flexbox */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filtro {
+    border: 2px solid var(--color-principal);
+    background: #fff;
+    color: var(--color-principal);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font: inherit;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.filtro:hover,
+.filtro.activo {
+    background-color: var(--color-principal);
+    color: #fff;
+}
+
+/* Catálogo: productos y carrito en Grid */
+.catalogo {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.tarjeta {
+    background: #fff;
+    padding: 16px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    border-top: 6px solid var(--color-suave);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+}
+
+.tarjeta:first-child {
+    border-top-color: var(--color-acento);
+}
+
+.tarjeta p:nth-child(2) {
+    min-height: 48px;
+}
+
+.tarjeta .precio {
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+.categoria {
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+.ahorro {
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+.carrito {
+    background: #fff;
+    padding: 16px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 16px;
+}
+
+.carrito ul {
+    padding-left: 18px;
+}
+
+/* Formularios */
+.formulario {
+    display: grid;
+    gap: 8px;
+    max-width: 480px;
+}
+
+.formulario h3 {
+    margin: 0;
+}
+
+.campo {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #b7c4b7;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.campo-etiqueta {
+    font-weight: 700;
+}
+
+.mensaje {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.mensaje.ok {
+    background-color: var(--color-suave);
+}
+
+.mensaje.error {
+    background-color: #fde2e1;
+    color: #8a1c1c;
+}
+
+/* Tabla de administración */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid var(--color-suave);
+}
+
+.pie {
+    text-align: center;
+    color: #5b6670;
+    padding: 16px 0 32px;
+}
+
+/* Responsive: 992 px (tablet) */
+@media (max-width: 992px) {
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+
+    .carrito {
+        position: static;
+    }
+}
+
+/* Responsive: 576 px (celular) */
+@media (max-width: 576px) {
+    .encabezado {
+        padding: 16px;
+    }
+
+    .encabezado h1 {
+        font-size: 1.6rem;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}

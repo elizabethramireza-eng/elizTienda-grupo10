@@ -1,0 +1,112 @@
+### =============================================================
+### Pruebas de la API de elizTienda (REST Client o Thunder Client)
+### Requiere: npm run crear-bd y npm run iniciar en api/
+### =============================================================
+
+### 1. Listar todos los productos (200)
+GET http://localhost:4000/api/productos
+
+### 2. Filtrar por categoría (200)
+GET http://localhost:4000/api/productos?categoria=solar
+
+### 3. Obtener un producto por id (200)
+GET http://localhost:4000/api/productos/1
+
+### 4. Crear un producto (201)
+POST http://localhost:4000/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Bombillo LED de prueba",
+  "categoria": "iluminacion",
+  "precio": 9500,
+  "wattsAntes": 60,
+  "wattsDespues": 9,
+  "horasDia": 5
+}
+
+### 5. Actualizar un producto (200)
+PUT http://localhost:4000/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Bombillo LED 9 W",
+  "categoria": "iluminacion",
+  "precio": 9000,
+  "wattsAntes": 60,
+  "wattsDespues": 9,
+  "horasDia": 5
+}
+
+### 6. ERROR: potencia nueva mayor que la anterior (400)
+POST http://localhost:4000/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Equipo inválido",
+  "categoria": "electrodomesticos",
+  "precio": 100000,
+  "wattsAntes": 10,
+  "wattsDespues": 500,
+  "horasDia": 2
+}
+
+### 7. ERROR: categoría que no existe (400)
+POST http://localhost:4000/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Categoría mala",
+  "categoria": "juguetes",
+  "precio": 50000,
+  "wattsAntes": 20,
+  "wattsDespues": 10,
+  "horasDia": 3
+}
+
+### 8. ERROR: producto que no existe (404)
+GET http://localhost:4000/api/productos/999
+
+### 9. Crear un pedido (201)
+POST http://localhost:4000/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Cliente de prueba",
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 2, "cantidad": 1 }
+  ]
+}
+
+### 10. ERROR: pedido sin items (400)
+POST http://localhost:4000/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Cliente sin productos",
+  "items": []
+}
+
+### 11. ERROR: pedido con un producto que no existe (404)
+POST http://localhost:4000/api/pedidos
+Content-Type: application/json
+
+{
+  "clienteNombre": "Cliente de prueba",
+  "items": [
+    { "productoId": 999, "cantidad": 1 }
+  ]
+}
+
+### 12. Listar pedidos (200)
+GET http://localhost:4000/api/pedidos
+
+### 13. Borrar un producto sin pedidos (200)
+DELETE http://localhost:4000/api/productos/12
+
+### 14. ERROR: borrar un producto que no existe (404)
+DELETE http://localhost:4000/api/productos/999
+
+### 15. ERROR: borrar un producto que ya está en un pedido (409)
+DELETE http://localhost:4000/api/productos/1
