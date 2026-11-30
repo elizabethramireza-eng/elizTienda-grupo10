@@ -1,0 +1,14 @@
+# Dependencias: cada persona las instala con npm install
+node_modules/
+
+# La base de datos NO se sube: se crea con npm run crear-bd
+api/datos/*.db
+api/datos/*.db-journal
+
+# Archivos que genera Next.js al compilar el frontend
+front/.next/
+front/out/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
