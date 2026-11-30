@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "crear-bd": "node src/bd/crear-bd.js",
     "iniciar": "node src/servidor.js",
     "dev": "node --watch src/servidor.js"
   },
